@@ -1,0 +1,12 @@
+<h1>Car List</h1>
+<a href="{% url 'car_add' %}">Add New Car</a>
+<ul>
+{% for car in cars %}
+    <li>{{ car.brand }} {{ car.name }} ({{ car.year }})
+        <a href="{% url 'car_edit' car.pk %}">Edit</a>
+        <a href="{% url 'car_delete' car.pk %}">Delete</a>
+    </li>
+{% empty %}
+    <li>No cars available.</li>
+{% endfor %}
+</ul>
